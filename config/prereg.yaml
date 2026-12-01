@@ -1,0 +1,15 @@
+# PRE-REGISTRATION (DRAFT). Freeze and git-tag BEFORE running any
+# out-of-sample experiment:   git tag prereg-v1
+status: draft
+research_question: >
+  When India raises its transaction taxes, how much of a pairs-trading
+  strategy's profit disappears, and does a simple KS/PSI drift gate protect it
+  better than a cointegration-test gate?
+hypotheses:
+  H1: "Net profit falls materially after realistic costs, and falls further with each tax regime."
+  H2: "Pairs with higher trade frequency and smaller gain per trade lose more profit from rising taxes."
+  H3: "A KS/PSI drift gate reduces max drawdown and tail loss vs. the ungated strategy without erasing profit."
+  H4: "The KS/PSI gate performs about as well as a cointegration-test gate."
+frozen_parameters: {}     # TODO: z-entry/exit, windows, gate thresholds, selection rule
+primary_metrics: []       # TODO: net Sharpe, max drawdown, CVaR, net profit
+tests: []                 # TODO: exact tests and alpha levels

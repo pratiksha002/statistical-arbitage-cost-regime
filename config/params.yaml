@@ -1,0 +1,13 @@
+# Global parameters. Values marked TODO are decided and frozen in prereg.yaml.
+random_seed: 42
+timezone: Asia/Kolkata
+universe:
+  tickers: []            # TODO: 10-15 liquid NSE large caps (decide with the user)
+  suffix: ".NS"
+data:
+  start_date: null       # TODO
+  end_date: null         # TODO
+splits:
+  scheme: walk_forward   # train-only pair selection; out-of-sample touched once
+  train_years: null      # TODO
+  test_years: null       # TODO

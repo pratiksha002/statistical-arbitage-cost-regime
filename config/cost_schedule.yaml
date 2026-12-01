@@ -1,0 +1,24 @@
+# Dated transaction-cost schedule. Every rate MUST cite an official source
+# (NSE / SEBI circular or Finance Act). Do NOT copy rates from news articles.
+# Structure: one entry per regime; effective_from is inclusive.
+regimes:
+  - name: regime_1_pre_2024
+    effective_from: null        # TODO
+    segment: equity_futures
+    stt_sell_pct: null          # TODO verify
+    stamp_duty_buy_pct: null    # TODO verify
+    exchange_txn_pct: null      # TODO verify
+    sebi_fee_per_crore_inr: null  # TODO verify
+    gst_pct: null               # TODO verify; applies to brokerage + exchange + SEBI fees
+    brokerage_model: null       # TODO decide (flat per order / pct)
+    source: null
+  - name: regime_2_post_2024_revision
+    effective_from: null
+    segment: equity_futures
+    source: null
+  - name: regime_3_post_april_2026_revision
+    effective_from: 2026-04-01
+    segment: equity_futures
+    source: null
+slippage_bps_grid: [0, 2, 5, 10, 20]
+delay_bars_grid: [0, 1, 2]
