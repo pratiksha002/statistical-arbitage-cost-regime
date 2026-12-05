@@ -1,13 +1,35 @@
-# Global parameters. Values marked TODO are decided and frozen in prereg.yaml.
+# Global parameters. STATUS: PROPOSED, not frozen (see docs/DESIGN.md). Freeze into prereg.yaml first.
 random_seed: 42
 timezone: Asia/Kolkata
 universe:
-  tickers: []            # TODO: 10-15 liquid NSE large caps (decide with the user)
-  suffix: ".NS"
+  rule: nifty50_point_in_time
+  membership_changes_file: data/universe/nifty50_changes.csv
+  symbols_file: data/universe/symbols.csv
+  pair_rule: same_industry_group
 data:
-  start_date: null       # TODO
-  end_date: null         # TODO
-splits:
-  scheme: walk_forward   # train-only pair selection; out-of-sample touched once
-  train_years: null      # TODO
-  test_years: null       # TODO
+  start_date: 2020-07-01
+  end_date: 2026-11-30
+  price_field: adjusted_close
+walk_forward:
+  scheme: expanding
+  first_test_start: 2022-07-01
+  test_months: 6
+selection:                 # PROPOSED
+  min_obs: 400
+  fdr_q: 0.10
+  half_life_days: [2, 15]  # open question: original spec [2, 45]
+  max_pairs_per_fold: 10
+strategy:
+  z_in: 2.0
+  z_out: 0.25
+  z_stop: 4.0
+  z_window: 60
+  max_hold_days: 20
+  delay_days: 1
+gate:
+  window_k: 60
+  ks_alpha: 0.01
+  psi_bins: 5
+  release_days: 5
+  coint_gate_window: 120   # PROPOSED, to be built
+  coint_gate_p: 0.10

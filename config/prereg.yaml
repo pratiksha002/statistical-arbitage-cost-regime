@@ -1,15 +1,19 @@
 # PRE-REGISTRATION (DRAFT). Freeze and git-tag BEFORE running any
 # out-of-sample experiment:   git tag prereg-v1
 status: draft
+cost_regimes: 4   # R1..R4, defined in config/cost_schedule.yaml (updated from 3 after source check)
 research_question: >
   When India raises its transaction taxes, how much of a pairs-trading
   strategy's profit disappears, and does a simple KS/PSI drift gate protect it
   better than a cointegration-test gate?
 hypotheses:
-  H1: "Net profit falls materially after realistic costs, and falls further with each tax regime."
+  H1: "Net profit falls materially after realistic costs, and falls further with each of the four STT regimes (0.0100%, 0.0125%, 0.0200%, 0.0500% on futures sales)."
   H2: "Pairs with higher trade frequency and smaller gain per trade lose more profit from rising taxes."
   H3: "A KS/PSI drift gate reduces max drawdown and tail loss vs. the ungated strategy without erasing profit."
   H4: "The KS/PSI gate performs about as well as a cointegration-test gate."
-frozen_parameters: {}     # TODO: z-entry/exit, windows, gate thresholds, selection rule
+confirmed_not_frozen:      # confirmed by author 2026-12-02; freeze together with everything else
+  selection: {half_life_days: [2, 15], fdr_method: benjamini_hochberg, fdr_q: 0.10, max_pairs_per_fold: 10, min_obs: 400}
+  walk_forward: {scheme: expanding, first_test_start: 2022-07-01, test_months: 6}
+frozen_parameters: {}     # TODO: strategy thresholds, gate thresholds, metrics, tests (see config/params.yaml)
 primary_metrics: []       # TODO: net Sharpe, max drawdown, CVaR, net profit
 tests: []                 # TODO: exact tests and alpha levels

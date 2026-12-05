@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: setup test all dashboard clean
+.PHONY: setup test all dashboard study data gates clean
 
 setup:
 	$(PY) -m venv .venv
@@ -15,6 +15,15 @@ all:
 
 dashboard:
 	streamlit run dashboard/app.py
+
+study:
+	python experiments/synthetic_study.py
+
+gates:
+	python experiments/gate_comparison.py
+
+data:
+	python scripts/download_universe.py
 
 clean:
 	rm -rf results/* figures/* data/processed/*
