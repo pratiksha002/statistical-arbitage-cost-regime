@@ -1,24 +1,73 @@
-# Dated transaction-cost schedule. Every rate MUST cite an official source
-# (NSE / SEBI circular or Finance Act). Do NOT copy rates from news articles.
-# Structure: one entry per regime; effective_from is inclusive.
+# Dated transaction-cost schedule for NSE single-stock FUTURES.
+# Window starts 2020-07-01 (uniform stamp duty began; before that, stamp duty was state-wise).
+# Four regimes, defined by the STT-on-futures rate. See docs/SOURCES.md for sources and
+# verification status of every number.
+#
+# Units: *_pct are percent of traded value (0.05 means 0.05%).
+#        *_per_crore_inr are rupees per Rs 1 crore (1e7) of traded value, per side.
+#
+# exchange_total_per_crore_inr = NSE transaction charge + NSE IPFT contribution, per side.
+# (NSE moved money between these two lines in Mar 2023 and Mar 2026, so we model the total.)
+
+broker_model:                      # generic Indian discount broker (MODELLING ASSUMPTION, not a regulation)
+  type: min_flat_or_pct
+  flat_inr_per_order: 20.0
+  pct_cap: 0.03                    # percent of order value; brokerage = min(flat, pct_cap% * value)
+  sensitivity_grid:                # for robustness runs
+    - {flat_inr_per_order: 0.0,  pct_cap: 0.0}
+    - {flat_inr_per_order: 20.0, pct_cap: 0.03}
+    - {flat_inr_per_order: 50.0, pct_cap: 0.05}
+
+gst_pct: 18.0                      # on brokerage + exchange charges + SEBI fee
+
 regimes:
-  - name: regime_1_pre_2024
-    effective_from: null        # TODO
-    segment: equity_futures
-    stt_sell_pct: null          # TODO verify
-    stamp_duty_buy_pct: null    # TODO verify
-    exchange_txn_pct: null      # TODO verify
-    sebi_fee_per_crore_inr: null  # TODO verify
-    gst_pct: null               # TODO verify; applies to brokerage + exchange + SEBI fees
-    brokerage_model: null       # TODO decide (flat per order / pct)
-    source: null
-  - name: regime_2_post_2024_revision
-    effective_from: null
-    segment: equity_futures
-    source: null
-  - name: regime_3_post_april_2026_revision
+  - name: R1_stt_0.0100
+    effective_from: 2020-07-01
+    effective_to: 2023-03-31
+    stt_sell_pct: 0.01
+    stamp_buy_pct: 0.002
+    exchange_total_per_crore_inr: 200.01
+    sebi_per_crore_inr: 10.0
+    notes: "Exchange charge is the top-slab NSE rate (slab-wise by broker volume until Oct 2024)."
+  - name: R2_stt_0.0125
+    effective_from: 2023-04-01
+    effective_to: 2024-09-30
+    stt_sell_pct: 0.0125
+    stamp_buy_pct: 0.002
+    exchange_total_per_crore_inr: 200.00
+    sebi_per_crore_inr: 10.0
+    notes: "Transaction charge 190 + IPFT 10 at top slab; high-volume brokers paid less (about 183-188 + 10). Effect on results is < 0.2 bps per round trip; covered by sensitivity."
+  - name: R3_stt_0.0200
+    effective_from: 2024-10-01
+    effective_to: 2026-02-28
+    stt_sell_pct: 0.02
+    stamp_buy_pct: 0.002
+    exchange_total_per_crore_inr: 183.00
+    sebi_per_crore_inr: 10.0
+    notes: "Uniform (non-slab) NSE charges began 2024-10-01: 173 + IPFT 10."
+  - name: R3b_stt_0.0200_ipft_rollback
+    effective_from: 2026-03-01
+    effective_to: 2026-03-31
+    stt_sell_pct: 0.02
+    stamp_buy_pct: 0.002
+    exchange_total_per_crore_inr: 183.00
+    sebi_per_crore_inr: 10.0
+    notes: "IPFT rolled back, transaction charge raised by same amount; total unchanged. Kept separate only for audit trail; merge in analysis with R3."
+  - name: R4_stt_0.0500
     effective_from: 2026-04-01
-    segment: equity_futures
-    source: null
+    effective_to: null
+    stt_sell_pct: 0.05
+    stamp_buy_pct: 0.002
+    exchange_total_per_crore_inr: 183.00
+    sebi_per_crore_inr: 10.0
+    notes: "Finance Act 2026."
+
+# Analysis regimes: R3b is merged into R3 for hypothesis tests (cost identical).
+analysis_regime_groups:
+  R1: [R1_stt_0.0100]
+  R2: [R2_stt_0.0125]
+  R3: [R3_stt_0.0200, R3b_stt_0.0200_ipft_rollback]
+  R4: [R4_stt_0.0500]
+
 slippage_bps_grid: [0, 2, 5, 10, 20]
 delay_bars_grid: [0, 1, 2]
