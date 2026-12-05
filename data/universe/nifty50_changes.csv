@@ -1,0 +1,16 @@
+effective_date,out_symbol,in_symbol,source,status
+2020-07-31,VEDL,HDFCLIFE,Wikipedia NIFTY_50 replacements table; ET 2020-06,TODO verify against NSE Indices press release
+2020-09-25,ZEEL,SBILIFE,Wikipedia NIFTY_50 replacements table; BloombergQuint 2020-08-20,TODO verify against NSE Indices press release
+2020-09-25,INFRATEL,DIVISLAB,Wikipedia NIFTY_50 replacements table; BloombergQuint 2020-08-20,TODO verify against NSE Indices press release
+2021-03-31,GAIL,TATACONSUM,Wikipedia NIFTY_50 replacements table,TODO verify against NSE Indices press release
+2022-03-31,IOC,APOLLOHOSP,Wikipedia NIFTY_50 replacements table,TODO verify against NSE Indices press release
+2022-09-30,SHREECEM,ADANIENT,Wikipedia NIFTY_50 replacements table; Business Today 2022-09-01,TODO verify against NSE Indices press release
+2023-07-13,HDFC,LTIM,Wikipedia NIFTY_50 replacements table (HDFC merger),TODO verify against NSE Indices press release
+2024-03-28,UPL,SHRIRAMFIN,Wikipedia NIFTY_50 replacements table; ET 2024-02-29,TODO verify against NSE Indices press release
+2024-09-30,DIVISLAB,BEL,Wikipedia NIFTY_50 replacements table; ET 2024-08-23,TODO verify against NSE Indices press release
+2024-09-30,LTIM,TRENT,Wikipedia NIFTY_50 replacements table; ET 2024-08-23,TODO verify against NSE Indices press release
+2025-03-28,BPCL,JIOFIN,Wikipedia NIFTY_50 replacements table; NSE Indices press release ind_prs21022025,PARTLY PRIMARY (press release seen in search); verify pairing
+2025-03-28,BRITANNIA,ETERNAL,Wikipedia NIFTY_50 replacements table,TODO verify against NSE Indices press release
+2025-09-30,HEROMOTOCO,INDIGO,Wikipedia NIFTY_50 replacements table; New Indian Express 2025-08-23,TODO verify against NSE Indices press release
+2025-09-30,INDUSINDBK,MAXHEALTH,Wikipedia NIFTY_50 replacements table; New Indian Express 2025-08-23,TODO verify against NSE Indices press release
+2026-09-30,WIPRO,BSE,NSE Indices press release 2026-08-10 (ind_prs10082026) and news,PARTLY PRIMARY

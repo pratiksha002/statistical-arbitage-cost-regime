@@ -1,0 +1,12 @@
+symbol,date,kind,action,note,source
+TMPV,2025-10-14,corporate_action_discontinuity,exclude,Demerger ex-date: price reset 660.75 to 400 by price discovery; not adjusted in the Yahoo series,Business Standard; Autocar Pro; Zerodha; NSE ex-date 2025-10-14
+VEDL,2026-04-30,corporate_action_discontinuity,exclude,Demerger ex-date (record date 2026-05-01): price fell about 65% mechanically,Business Standard 2026-04-30; Business Today; Zerodha support
+TRENT,2026-01-01,suspected_vendor_error,exclude,Jump size matches a 1:2 bonus factor (2/3) but the real ex-date is 2026-06-04: adjustment misdated or series corrupt,Business Today 2026-06-04
+TRENT,2026-06-04,corporate_action_discontinuity,exclude,1:2 bonus ex-date,Business Today; Angel One 2026-06-04
+INDUSINDBK,2025-03-11,genuine_shock,keep,Derivative accounting disclosure: -27.17% close to close (acute regime shock),SEBI interim order 2025-05-28 (NSE archives); Business Standard 2025-03-11
+ADANIENT,2023-02-01,genuine_shock,pending,Not yet source-checked (singleton group so irrelevant to pairs),
+ADANIENT,2023-02-02,genuine_shock,pending,Not yet source-checked (singleton group so irrelevant to pairs),
+ADANIENT,2024-11-21,genuine_shock,pending,Not yet source-checked (singleton group so irrelevant to pairs),
+ZEEL,2021-09-14,genuine_shock,pending,Not yet source-checked (singleton and left the index 2020-09),
+ZEEL,2021-09-22,genuine_shock,pending,Not yet source-checked (singleton and left the index 2020-09),
+ZEEL,2024-01-23,genuine_shock,pending,Not yet source-checked (singleton and left the index 2020-09),
