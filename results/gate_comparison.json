@@ -1,0 +1,141 @@
+{
+ "config": {
+  "n": 1500,
+  "n_train": 500,
+  "break_at": 900,
+  "n_sims": 30,
+  "phi_before_break": 0.9
+ },
+ "breaks": {
+  "Loses mean reversion (random walk)": {
+   "ks_or_psi": {
+    "alert_share_early": 0.335,
+    "alert_share_late": 0.8366666666666667,
+    "control_early": 0.22500000000000003,
+    "control_late": 0.2372222222222222,
+    "excess_early": 0.11000000000000001,
+    "excess_late": 0.5994444444444444
+   },
+   "coint_adf": {
+    "alert_share_early": 0.7200000000000001,
+    "alert_share_late": 0.8916666666666665,
+    "control_early": 0.475,
+    "control_late": 0.3350000000000001,
+    "excess_early": 0.245,
+    "excess_late": 0.5566666666666665
+   },
+   "ks_naive": {
+    "alert_share_early": 0.7383333333333335,
+    "alert_share_late": 0.9622222222222222,
+    "control_early": 0.7466666666666666,
+    "control_late": 0.6983333333333334,
+    "excess_early": -0.008333333333333333,
+    "excess_late": 0.2638888888888888
+   }
+  },
+  "Permanent mean shift (3%), still mean-reverting": {
+   "ks_or_psi": {
+    "alert_share_early": 0.5666666666666668,
+    "alert_share_late": 1.0,
+    "control_early": 0.22500000000000003,
+    "control_late": 0.2372222222222222,
+    "excess_early": 0.34166666666666673,
+    "excess_late": 0.7627777777777778
+   },
+   "coint_adf": {
+    "alert_share_early": 0.9833333333333333,
+    "alert_share_late": 0.3350000000000001,
+    "control_early": 0.475,
+    "control_late": 0.3350000000000001,
+    "excess_early": 0.5083333333333333,
+    "excess_late": 0.0
+   },
+   "ks_naive": {
+    "alert_share_early": 0.9466666666666667,
+    "alert_share_late": 1.0,
+    "control_early": 0.7466666666666666,
+    "control_late": 0.6983333333333334,
+    "excess_early": 0.2,
+    "excess_late": 0.30166666666666664
+   }
+  },
+  "Volatility x3, still mean-reverting": {
+   "ks_or_psi": {
+    "alert_share_early": 0.2383333333333333,
+    "alert_share_late": 0.35,
+    "control_early": 0.22500000000000003,
+    "control_late": 0.2372222222222222,
+    "excess_early": 0.01333333333333333,
+    "excess_late": 0.11277777777777778
+   },
+   "coint_adf": {
+    "alert_share_early": 0.4316666666666667,
+    "alert_share_late": 0.33166666666666667,
+    "control_early": 0.475,
+    "control_late": 0.3350000000000001,
+    "excess_early": -0.04333333333333333,
+    "excess_late": -0.0033333333333333344
+   },
+   "ks_naive": {
+    "alert_share_early": 0.8049999999999999,
+    "alert_share_late": 0.9777777777777779,
+    "control_early": 0.7466666666666666,
+    "control_late": 0.6983333333333334,
+    "excess_early": 0.058333333333333334,
+    "excess_late": 0.27944444444444444
+   }
+  },
+  "Random walk plus jump": {
+   "ks_or_psi": {
+    "alert_share_early": 0.5100000000000001,
+    "alert_share_late": 0.9205555555555556,
+    "control_early": 0.22500000000000003,
+    "control_late": 0.2372222222222222,
+    "excess_early": 0.285,
+    "excess_late": 0.6833333333333332
+   },
+   "coint_adf": {
+    "alert_share_early": 0.9383333333333332,
+    "alert_share_late": 0.8916666666666665,
+    "control_early": 0.475,
+    "control_late": 0.3350000000000001,
+    "excess_early": 0.4633333333333333,
+    "excess_late": 0.5566666666666665
+   },
+   "ks_naive": {
+    "alert_share_early": 0.9233333333333333,
+    "alert_share_late": 0.9933333333333334,
+    "control_early": 0.7466666666666666,
+    "control_late": 0.6983333333333334,
+    "excess_early": 0.1766666666666667,
+    "excess_late": 0.295
+   }
+  }
+ },
+ "false_alarms": {
+  "0.5": {
+   "ks_naive": 0.11944444444444444,
+   "ks_window_null": 0.044444444444444446,
+   "psi": 0.09333333333333331,
+   "psi_null": 0.04388888888888889,
+   "ks_or_psi": 0.06055555555555556,
+   "coint_adf": 0.0
+  },
+  "0.9": {
+   "ks_naive": 0.593888888888889,
+   "ks_window_null": 0.05388888888888889,
+   "psi": 0.6833333333333332,
+   "psi_null": 0.062222222222222213,
+   "ks_or_psi": 0.07944444444444446,
+   "coint_adf": 0.37166666666666665
+  },
+  "0.95": {
+   "ks_naive": 0.7994444444444445,
+   "ks_window_null": 0.07777777777777778,
+   "psi": 0.8822222222222221,
+   "psi_null": 0.10111111111111112,
+   "ks_or_psi": 0.11888888888888889,
+   "coint_adf": 0.691111111111111
+  }
+ }
+}
