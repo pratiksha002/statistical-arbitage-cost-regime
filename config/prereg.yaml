@@ -15,5 +15,13 @@ confirmed_not_frozen:      # confirmed by author 2026-12-02; freeze together wit
   selection: {half_life_days: [2, 15], fdr_method: benjamini_hochberg, fdr_q: 0.10, max_pairs_per_fold: 10, min_obs: 400}
   walk_forward: {scheme: expanding, first_test_start: 2022-07-01, test_months: 6}
 frozen_parameters: {}     # TODO: strategy thresholds, gate thresholds, metrics, tests (see config/params.yaml)
-primary_metrics: []       # TODO: net Sharpe, max drawdown, CVaR, net profit
-tests: []                 # TODO: exact tests and alpha levels
+primary_metrics:          # PROPOSED
+  - retained_share        # net P&L / gross P&L, by cost regime (H1)
+  - total_return_pct
+  - sharpe
+  - max_drawdown_pct
+  - cvar95_daily_pct
+tests:                    # PROPOSED
+  - 95% moving-block bootstrap CIs (10-day blocks, 1000 resamples, seed 42) for every headline metric
+  - paired block bootstrap of gate vs ungated and gate vs gate (H3, H4), CI excluding zero = evidence
+  - H2: regression of per-pair profit loss (R1 minus R4) on trade frequency and gross edge per trade (to be built)

@@ -33,3 +33,10 @@ gate:
   release_days: 5
   coint_gate_window: 120   # PROPOSED, to be built
   coint_gate_p: 0.10
+run:                       # PROPOSED
+  leg_notional: 10000000   # Rs per pair, leg A (leg B = beta x this); pairs are not netted
+  slippage_grid_bps: [0, 2, 5, 10, 20]
+  bootstrap_block_days: 10
+  bootstrap_resamples: 1000
+  min_test_days: 40
+  require_statsmodels: true

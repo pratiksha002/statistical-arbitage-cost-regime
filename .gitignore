@@ -20,3 +20,6 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+
+# synthetic pipeline outputs (re-creatable)
+results/wf_synthetic/

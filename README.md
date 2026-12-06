@@ -35,6 +35,12 @@ python scripts/audit_adjustments.py     # raw vs adjusted close audit, dates onl
 Commit `results/data_quality.csv`; review every `flagged`, `no_data` and `download_failed` symbol
 before running any pair selection. See docs/DESIGN.md and docs/EXPLORATION_LOG.md.
 
+## Walk-forward experiment
+```bash
+python scripts/run_walkforward.py --synthetic   # safe pipeline check on fake prices, results/wf_synthetic/
+python scripts/run_walkforward.py               # REAL data; refuses until prereg is frozen (docs/FREEZE_CHECKLIST.md)
+```
+
 ## Prototype dashboard
 ```bash
 pip install -r requirements.txt

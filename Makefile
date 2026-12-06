@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: setup test all dashboard study data gates clean
+.PHONY: setup test all dashboard study data gates run-synthetic run clean
 
 setup:
 	$(PY) -m venv .venv
@@ -24,6 +24,12 @@ gates:
 
 data:
 	python scripts/download_universe.py
+
+run-synthetic:
+	python scripts/run_walkforward.py --synthetic
+
+run:
+	python scripts/run_walkforward.py
 
 clean:
 	rm -rf results/* figures/* data/processed/*

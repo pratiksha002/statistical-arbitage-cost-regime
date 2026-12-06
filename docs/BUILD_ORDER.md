@@ -6,3 +6,6 @@
 5. [DONE ON SYNTHETIC DATA] KS/PSI gate and cointegration-test gate, power study (real-data runs still to do)
 6. Execution calibration, F&O robustness check, dashboard, Makefile
 7. Paper
+
+8. [DONE ON SYNTHETIC DATA] Walk-forward runner, aggregation, bootstrap CIs, pre-registration lock
+9. TODO: audit review, freeze (docs/FREEZE_CHECKLIST.md), real run, failure taxonomy, H2 analysis, dashboard tab, paper

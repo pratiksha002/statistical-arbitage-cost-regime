@@ -98,3 +98,20 @@ retail short-selling and physical-settlement rules for single-stock futures; no 
 ## 10. Deviation policy
 Any change to a frozen parameter after seeing test results is recorded in docs/EXPLORATION_LOG.md
 as a deviation with date, reason and its effect, and reported in the paper.
+
+## 11. Walk-forward runner (src/pipeline/, scripts/run_walkforward.py)
+Per fold: drop symbols with data problems; form same-industry pairs among members on the training-end date;
+select pairs on training data only; trade each selected pair in the test block under three variants (ungated,
+KS/PSI gate, cointegration gate); re-price the SAME trades under R1-R4 and a slippage grid (0, 2, 5, 10, 20 bps).
+Assumptions (PROPOSED, change before freezing if you disagree):
+* Each selected pair gets equal notional (leg A = Rs 1 crore, leg B = beta x that); no netting across pairs.
+* Capital deployed in a fold = sum over its pairs of leg_notional x (1 + beta). Portfolio daily return = total
+  pair net P&L that day / that fold's capital; days with no pairs count as 0.
+* Confidence intervals: moving-block bootstrap (10-day blocks, 1000 resamples, seed 42). Gate comparisons use
+  a paired version (same resampled days for both series). 95% percentile intervals.
+* Real-data runs are locked: `assert_frozen` requires prereg status 'frozen' and git tag prereg-v1. Real runs
+  also require statsmodels (the numpy fallback p-values are for tests only). Every run writes
+  results/<dir>/manifest.json (git commit, hashes of config, costs, events, data) and appends docs/RUN_LOG.md.
+* Outputs: selection, exclusions, fold_info, trades, pair_results, daily_pnl, summary, gate_comparisons.
+Not yet implemented: failure-mode classification of losing trades, the H2 regression, plots for the paper,
+and a dashboard tab for walk-forward results.
